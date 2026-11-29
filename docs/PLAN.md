@@ -44,7 +44,7 @@ Değişiklik (2026-11-26): TÜBİTAK proje hocası raporu Turnitin'den geçirmek
 3. Edirne (Tekirdağ + Kırklareli yeterli)
 
 ## TÜBİTAK proje hocasından ricalar (yurt dışı danışmanının önerisi, 2026-11-18)
-- [ ] ARBİS kaydını açsın ya da güncellesin (başvuruda danışman bilgilerini Yiğit girecek). Hedef: Kasım bitmeden.
+- [x] ARBİS kaydı: hocanın kaydı zaten var (2026-11-19). Başvuruda danışman bilgilerini Yiğit girecek.
 - [ ] Göndermeden önce raporu TÜBİTAK kuralları ve formatı açısından okusun ve Turnitin'den geçirsin. Taslak en geç 20 Aralık'ta hocada.
 - [ ] Bölge sergisine çağrılırsak okul işlemlerinde ve sergide destek.
 - Kategori ve rapor kuralları: TÜBİTAK 2204-A çağrı metninden Yiğit ve Claude birlikte okuyacak.
@@ -52,5 +52,5 @@ Değişiklik (2026-11-26): TÜBİTAK proje hocası raporu Turnitin'den geçirmek
 
 ## Açık noktalar
 - Yiğit'in Aralık sınav haftası? Öğrenince yük kaydırılacak.
-- Araştırma sorusu "Haziran sonu itibarıyla" diyor, yöntem Temmuz NDVI'ını kullanıyor. Çelişki modelden önce çözülecek.
+- ÇÖZÜLDÜ (2026-11-26): Haziran sonu ve Temmuz sonu tahminleri karşılaştırılacak (bkz. DECISIONS.md). Babadan sorulacak: Trakya'da ayçiçeği çiçeklenme ve hasat ayı.
 - Ek iş adayı: Sentinel-1 ile ayçiçeği doğrulaması (Qadir vd.), tek ilçe-tek yıl. Ana doğrulama: Temmuz yeşil tarım alanı ile TÜİK ekim alanı karşılaştırması (NDVI'dan hemen sonra).
