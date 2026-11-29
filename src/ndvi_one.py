@@ -1,4 +1,5 @@
 import ee
+import pandas as pd
 ee.Initialize(project="werim-514813")
 
 # --- Things that are the same for every district and year ---
@@ -23,6 +24,14 @@ def july_ndvi(gb_name, year):
     ndvi_crop = ndvi.updateMask(cropland)
     mean = ndvi_crop.reduceRegion(reducer=ee.Reducer.mean(), geometry=district, scale=10, maxPixels=1e9)
     return mean.getInfo()["NDVI"], images.size().getInfo()
-
-print(july_ndvi("Çorlu", 2023))   # expected: (0.289..., 7)
-print(july_ndvi("Çorlu", 2017))   # expected: 3 images
+mapping = pd.read_csv("data/district_mapping.csv")
+tekirdag = mapping[mapping["province"] == "Tekirdağ"]
+rows = []
+for _, row in tekirdag.iterrows():
+    for year in range(2017, 2026):
+        ndvi, n_images = july_ndvi(row["gb_name"], year)
+        rows.append({"code": row["code"], "year": year, "ndvi_july": ndvi, "n_images_july": n_images, "province": row["province"], "district": row["district"]})
+        print(row["district"], year, ndvi, n_images)
+ndvi_table = pd.DataFrame(rows)
+ndvi_table.to_csv("data/processed/ndvi_tekirdag.csv", index=False)
+print(ndvi_table.shape)
