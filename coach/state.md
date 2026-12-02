@@ -23,6 +23,8 @@ The coach rules started today. Work before today was done with an earlier assist
 - The assistant wrote all `docs/` files.
 - **Yiğit's choice (2026-11-29): no rewrites; stricter from now on.** Mitigation: before the jury, he must explain every line of these files. Use jury mode "Bu satır ne yapıyor?" on them early (week 1).
 
+- **2026-12-02:** in `src/sort_biggest_yied.py`, the `groupby` line came from VS Code's AI Tab autocomplete. He didn't understand it, so I explained it and it is being removed. Suggested turning Tab suggestions off for this repo (his choice).
+
 ## Conflicts with earlier decisions (the mentor's plan wins)
 - **Edirne:** out completely. The old plan treated it separately.
 - **Research question:** earlier decision (11-26) was to compare June-end vs July-end forecasts. Under this plan that is the stretch "lead time" task and is cut early. He should note this in decisions.
