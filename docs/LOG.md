@@ -1,5 +1,13 @@
 # Günlük ilerleme
 
+## 2026-12-02
+- `ndvi_one.py` dosyasına gün sayısı ve 2 bulut ölçüsü eklemiştik, bunların NDVI değerlerinde bir değişime neden olup olmadığını test etmek için `ndvi_july.csv` ve `ndvi_tekirdag.csv` dosyalarını `code` ve `year` üzerinden `merge` ile birleştirdim. Sonuç olarak 99 satır eşleşti ve çıkan en büyük fark 1.67e-16 yani pratikte 0, bu bilgisayarın yuvarlama farkı. Değer değişmedi çünkü NDVI'yı hesaplayan satıra dokunmadık.
+- Edirne kararı `DECISIONS.md` dosyasına yazıldı.
+- `create_table.py` dosyası üzerinden `NDVI` ve `TUIK` verimini `code`, `year`, `province` ve `district` üzerinden birleştirdik. Sonuç olarak `table.csv` dosyası 162 satır, 12 sütun olarak oluştu. Githubda da görünmesi için data klasörüne kaydedildi.
+- `plot_ndvi_vs_yield.py` dosyasında x eksenine `Temmuz NDVI`, y eksenine `Verim` koyularak bir grafik oluşturacak kod yazıldı. Grafikte pozitif bir ilişki var, NDVI yüksek olan ilçelerde genelde verim de yüksek. Tahmin olarak yükselen bir ilişki olacağını düşünmüştüm, ve bu tahmin tuttu. Dağılma geniş, NDVI ≈ 0.38 ölçüldüğü yerlerde verim 160 ve 325 arası değişiyor.
+- `sort_biggest_yield.py` dosyası ile en yüksek verime sahip olan ilçelere bakıldı. Üçü de Kırklareli'den çıktı, bunun yıl etkisi olabileceğini düşünüyoruz. En yükseği ise 2020'de Pınarhisar çıktı, 372 kg/da.
+- Öğrenilen: `matplotlib`, `merge`, `sort_values`
+
 ## 2026-11-26
 - `src/clean_tuik.py` tamamlandı (Yiğit yazdı): 4 blok `read_block(start_row, value_name)` fonksiyonuyla okunuyor, `melt` ile uzun formata çevriliyor, ilçe adı regex ile il/ilçe/kod olarak ayrılıyor, 4 tablo `merge` ile birleşiyor.
 - Çıktı: `data/processed/tuik_yield.csv`, 243 satır (27 ilçe × 9 yıl), 8 sütun. Git'te yok; kod tekrar çalıştırılarak üretilir.
