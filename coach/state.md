@@ -1,6 +1,6 @@
 # Coach state
 
-**Updated:** 2026-11-29 (Sunday) · **Stage 1 (Data), day 2 of 9** · Decision day: Sun Dec 6
+**Updated:** 2026-12-02 (Wednesday) · **Stage 1 (Data), day 5 of 9** · Decision day: Sun Dec 6
 
 ## Where things stand
 The coach rules started today. Work before today was done with an earlier assistant setup that gave much more help (see "Assisted work" below).
@@ -11,7 +11,7 @@ The coach rules started today. Work before today was done with an earlier assist
 | 2. Sources | Not started. Narin et al. 2021 is not in `docs/SOURCES.md` yet. The NASA Harvest / Qadir et al. paper is listed but **not read** (paywall). |
 | 3. EE setup | Done (project `werim-514813`). The 3 catalog questions are not written in the log yet. |
 | 4. Boundaries | Done: geoBoundaries v6 ADM2 (`WM/geoLab/geoBoundaries/600/ADM2`) has Ergene and Kapaklı; FAO GAUL 2015 doesn't (rejected). `src/match_districts.py` → `data/district_mapping.csv`, 27/27 matched. Note: geoBoundaries shows ş ı ğ İ Ş as "?". |
-| 5. July NDVI | Tekirdağ done: 11 × 9 in `data/processed/ndvi_tekirdag.csv` (`src/ndvi_one.py`). S2_SR_HARMONIZED, SCL mask {3, 8, 9, 10}, July median, WorldCover v200 class 40. Kırklareli not done. **Gap:** stores total image count, not *clear* images. July image count for Çorlu: 2017 = 3, 2018 = 6, 2023 = 7. No map viewed yet. |
+| 5. July NDVI | Done 2026-11-30: `data/processed/ndvi_july.csv`, 162 rows (18 districts × 9 years), no gaps. Columns add `n_days_july` (distinct dates, min 3), `mean_clear`, `no_clear` (max 0.0012). Yiğit wrote the day-count / clear-measure / scale-30 decisions himself (mentor refused assistant-written decisions). **To do:** compare Tekirdağ values with old `ndvi_tekirdag.csv`, then delete the old file; view one district on a map. |
 | 6. Second measure | Not started |
 | 7. table.csv + plot | Not started. A first correlation look exists (r ≈ 0.77, almost all between years). He has not made the plot himself. |
 | 8. 20 fields | Not started. Ask the teacher about the participation form first. |
@@ -43,8 +43,10 @@ The coach rules started today. Work before today was done with an earlier assist
 ## Context
 - Works on Mac and a Windows PC: `git pull` first, push at the end.
 - FRC team member (build season starts in January).
-- His father farms near Çorlu.
 - He tires late in long sessions. Shrink the task rather than doing it for him.
 
-## Next task
-Kırklareli July NDVI (8 districts × 9 years) with **clear-image count**. He extends his own loop. Done when: 8 × 9 rows, no district-year with 0 clear images, and he can say what changes if a July has only 2 clear images.
+## Next task (as of 2026-12-02, 4 days to decision day)
+1. Tekirdağ old/new comparison with `merge` (10 min), then delete the old file.
+2. `table.csv`: NDVI + TÜİK yield, without Edirne, plus the first scatter plot. This is the core of the Dec 6 rule.
+3. Ask the teacher about the participation form today (the fields and talks depend on it).
+`docs/LOG.md` has had no entries since 11-26: he adds entries for today, but doesn't backdate the missing days.
