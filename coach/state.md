@@ -33,7 +33,7 @@
 - 12-02: a `groupby` line came from VS Code's AI Tab autocomplete. He didn't understand it, so it was removed. Turning Tab suggestions off is suggested (his choice, not answered yet).
 
 ## Open questions
-- **Teacher:** the participation form (blocks fields and talks); whether a partial draft is OK on Dec 20; the teacher's ARBİS.
+- **Teacher:** the participation form (blocks fields and talks; to be settled at the **Friday Dec 11** meeting, and I drafted a template for the teacher to check); whether a partial draft is OK on Dec 20; the teacher's ARBİS.
 - **Official page checked 12-06:** the call, guide and template are 2026–2027 versions. The two evaluation-criteria PDFs on the page are still the 2025 files (`on_degerlendirme_kriterleri_2025_web.pdf`, `sergi_kriterleri_2025_web.pdf`), so no newer forms are published and the CLAUDE.md tables still apply. The page confirms the "any other competition → eliminated" rule and the signed voluntary participation form.
 - **Decided 12-06:** not entering GençBizzTech (agreed with the mentor in their call).
 - **Mentor:** the decision-day call; the time plan above.
