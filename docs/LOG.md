@@ -1,5 +1,19 @@
 # Günlük ilerleme
 
+## 2026-12-06
+- code: Her ilçenin TUIK tarafından tanımlanan kodu.
+- year: Verinin alındığı yıl.
+- province: İl.
+- district: İlçe.
+- ndvi_july: Temmuzdaki ilçelerdeki sadece tarlaların yeşillik değeri, 0 ve 1 arasında bir değer alır, su ve bulut gibi durumlarda ise -1'e kadar değer alabilir.
+- n_days_july: Temmuz ayında uydudan gelen toplam gün sayısı, bulutlu günler de dahil.
+- mean_clear: Bir tarlanın kaç kez temiz görüldüğünün ortalaması.
+- no_clear: Tarlaların ne kadarının temmuzda görülemediği.
+- sown_area_da: Ekilen alan miktarı, dekar cinsinden.
+- harvested_area_da: Biçilen alan miktarı, dekar cinsinden.
+- yield_kg_da: Dekar başına kaç kilo verim geldiğinin değeri (üretim x 1000 / hasat edilen alan).
+- production_t: Toplam üretim, ton cinsinden.
+
 ## 2026-12-02
 - `ndvi_one.py` dosyasına gün sayısı ve 2 bulut ölçüsü eklemiştik, bunların NDVI değerlerinde bir değişime neden olup olmadığını test etmek için `ndvi_july.csv` ve `ndvi_tekirdag.csv` dosyalarını `code` ve `year` üzerinden `merge` ile birleştirdim. Sonuç olarak 99 satır eşleşti ve çıkan en büyük fark 1.67e-16 yani pratikte 0, bu bilgisayarın yuvarlama farkı. Değer değişmedi çünkü NDVI'yı hesaplayan satıra dokunmadık.
 - Edirne kararı `DECISIONS.md` dosyasına yazıldı.
@@ -13,7 +27,6 @@
 - Çıktı: `data/processed/tuik_yield.csv`, 243 satır (27 ilçe × 9 yıl), 8 sütun. Git'te yok; kod tekrar çalıştırılarak üretilir.
 - Sağlama: verim = üretim × 1000 / hasat alanı. En büyük fark 0.49997 kg/da (TÜİK'in tam sayıya yuvarlaması). Yiğit farkın 0.5'in altında kalacağını doğru tahmin etti.
 - Öğrenilen: Python kodu yukarıdan aşağıya çalışır (NameError iki kez); `yield` ayrılmış kelime; geçen test her zaman doğru kod demek değil (parametreleri kullanmayan fonksiyon testi geçiyordu).
-
 - İlçe sınırı kaynağı seçildi: geoBoundaries v6 (GAUL 2015'te Ergene, Kapaklı, Süleymanpaşa yok). Bkz. DECISIONS.md.
 - `src/check_boundaries.py` (Yiğit): Trakya dikdörtgenindeki ilçeler 39 çıktı; 11'i başka illerden (İstanbul, Çanakkale, Balıkesir, Bursa). Dikdörtgen yetmez, ilçeler açıkça seçilmeli.
 - geoBoundaries'te ş, ı, ğ, İ, Ş harfleri `?` olmuş (ç, ö, ü sağlam; muhtemelen Latin-1 kodlaması, doğrulanmadı). `src/match_districts.py` (Yiğit): `to_gb_name()` TÜİK adını bu bozuk biçime çeviriyor; 3 örnekte doğru.
