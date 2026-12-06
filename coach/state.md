@@ -28,7 +28,8 @@
 - 12-02: a `groupby` line came from VS Code's AI Tab autocomplete. He didn't understand it, so it was removed. Turning Tab suggestions off is suggested (his choice, not answered yet).
 
 ## Open questions
-- **Teacher:** the participation form (blocks fields and talks); the "sent to another competition" rule (GençBizzTech, closes Dec 14; send nothing until clear); whether a partial draft is OK on Dec 20; the teacher's ARBİS.
+- **Teacher:** the participation form (blocks fields and talks); whether a partial draft is OK on Dec 20; the teacher's ARBİS.
+- **Decided 12-06:** not entering GençBizzTech (agreed with the mentor in their call).
 - **Mentor:** the decision-day call; the time plan above.
 - Decided: no RSI; Dot logo only outside submissions; CLAUDE.md stays gitignored.
 
