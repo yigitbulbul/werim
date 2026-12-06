@@ -1,54 +1,43 @@
 # Coach state
 
-**Updated:** 2026-12-02 (Wednesday) · **Stage 1 (Data), day 5 of 9** · Decision day: Sun Dec 6
+**Updated:** 2026-12-06 (Sunday) · **Decision day** · Stage 1 (Data) ends today, Stage 2 (Model) Dec 7–13
 
-## Where things stand
-The coach rules started today. Work before today was done with an earlier assistant setup that gave much more help (see "Assisted work" below).
+## Decision day status (honest, for the mentor; the mentor decides)
+- **Table:** met. `data/table.csv` has 18 districts × 9 years (rule: ≥15 × 8). July NDVI from his own `ndvi_one.py`, TÜİK yield from `clean_tuik.py`, joined in `create_table.py` (his own, 12-02).
+- **Plot:** met. `figures/ndvi_vs_yield.png` (his own script). It rises clearly, with wide spread: at NDVI ≈ 0.38, yield runs ~160–325 kg/da. Top yields: Pınarhisar 2020 (372), Pehlivanköy 2020, Lüleburgaz 2019.
+- **Can explain every column:** met (12-06). After a lesson he wrote all 12 in his own words in `LOG.md` and fixed two errors (n_days = days, not images; NDVI is cropland only). Quiz: sown vs harvested 4/5, 3 vs 14 days 5/5, code vs name 5/5. Taught one limit: TÜİK yield uses harvested area while NDVI sees all cropland, so a failed-crop year can mislead the model.
+- **No repo work Dec 3–6** (no commits). On Dec 4 he practiced the lay explanation for his study-abroad mentor's call: 4 drafts, from muddled to clear.
+- **Behind:** sources (0 of 5 read), EE catalog questions, map check, the small-district rule, 20 fields and 3 talks (both waiting on the participation form; not known if the teacher was asked), official documents not downloaded (`docs/official/` doesn't exist), no `report/` folder.
+- **Time:** he asked whether 15 h/week is enough. My estimate for the remaining work is ~60–70 h, and 4 weeks × 15 h = 60 h. That is tight, and only works with the cuts in the plan's order. The **Dec 20 full draft to the teacher is not realistic**: about 30 h are available by then, against ~50 h of work. Suggested: ask the teacher whether a partial draft (Giriş + Yöntem + first results) on Dec 20 is acceptable for Turnitin, with the rest by ~Dec 27. Mentor and teacher decide.
 
-| Stage 1 task | Status |
+## Stage 1 tasks
+| Task | Status |
 |---|---|
-| 1. TÜİK table | Done: `src/clean_tuik.py` → `data/processed/tuik_yield.csv`, 27 districts (Tekirdağ, Kırklareli, Edirne) × 2017–2025. Consistency check: yield vs production×1000/harvested area, max diff < 0.5 kg/da. Kırklareli Demirköy is missing from TÜİK (reason not checked). **To do:** drop Edirne (scope); 5-value eye check against the TÜİK page; small-district rule in decisions before any model. |
-| 2. Sources | Not started. Narin et al. 2021 is not in `docs/SOURCES.md` yet. The NASA Harvest / Qadir et al. paper is listed but **not read** (paywall). |
-| 3. EE setup | Done (project `werim-514813`). The 3 catalog questions are not written in the log yet. |
-| 4. Boundaries | Done: geoBoundaries v6 ADM2 (`WM/geoLab/geoBoundaries/600/ADM2`) has Ergene and Kapaklı; FAO GAUL 2015 doesn't (rejected). `src/match_districts.py` → `data/district_mapping.csv`, 27/27 matched. Note: geoBoundaries shows ş ı ğ İ Ş as "?". |
-| 5. July NDVI | Done 2026-11-30: `data/processed/ndvi_july.csv`, 162 rows (18 districts × 9 years), no gaps. Columns add `n_days_july` (distinct dates, min 3), `mean_clear`, `no_clear` (max 0.0012). Yiğit wrote the day-count / clear-measure / scale-30 decisions himself (mentor refused assistant-written decisions). **To do:** compare Tekirdağ values with old `ndvi_tekirdag.csv`, then delete the old file; view one district on a map. |
-| 6. Second measure | Not started |
-| 7. table.csv + plot | Not started. A first correlation look exists (r ≈ 0.77, almost all between years). He has not made the plot himself. |
-| 8. 20 fields | Not started. Ask the teacher about the participation form first. |
-| 9. Three talks | Not started. Same form rule. |
+| 1. TÜİK table | Done. **To do:** 5-value eye check against the TÜİK page; small-district rule in decisions before any model. Demirköy missing from TÜİK (reason not checked). |
+| 2. Sources | Not started. Narin et al. 2021 not in `SOURCES.md`. |
+| 3. EE setup | Done. The 3 catalog questions are not in the log. |
+| 4. Boundaries | Done (geoBoundaries v6 ADM2, 27/27 matched). |
+| 5. July NDVI | Done: 162 rows, min 3 clear days, `no_clear` ≤ 0.0012. The Tekirdağ old/new check matches (max diff 1.7e-16) and the old file is deleted. No map viewed yet. |
+| 6. Second measure | Not started (cuttable). |
+| 7. table.csv + plot | Done 12-02. |
+| 8. 20 fields | Not started; waiting on the form. |
+| 9. Three talks | Not started; waiting on the form. |
 
 ## Assisted work (honest record, also in `docs/CLAUDE_LOG.md`)
-- The earlier assistant gave him code lines to copy: `read_excel`/`melt`/regex/`merge` in `clean_tuik.py`; the fixed lines in `to_gb_name`; `iterrows`/`isin` in `match_districts.py`; the cloud mask, NDVI and reduceRegion lines in `ndvi_one.py`.
-- The assistant restructured `july_ndvi()` itself.
-- The assistant wrote all `docs/` files.
-- **Yiğit's choice (2026-11-29): no rewrites; stricter from now on.** Mitigation: before the jury, he must explain every line of these files. Use jury mode "Bu satır ne yapıyor?" on them early (week 1).
-
-- **2026-12-02:** in `src/sort_biggest_yied.py`, the `groupby` line came from VS Code's AI Tab autocomplete. He didn't understand it, so I explained it and it is being removed. Suggested turning Tab suggestions off for this repo (his choice).
-
-## Conflicts with earlier decisions (the mentor's plan wins)
-- **Edirne:** out completely. The old plan treated it separately.
-- **Research question:** earlier decision (11-26) was to compare June-end vs July-end forecasts. Under this plan that is the stretch "lead time" task and is cut early. He should note this in decisions.
-- **File names:** the repo uses `docs/LOG.md`, `DECISIONS.md`, `SOURCES.md`, `CLAUDE_LOG.md` and `data/processed/`. The plan uses lowercase names, `data/table.csv`, `results/` and `figures/`. He decides whether to rename.
-- **Uncommitted:** `src/ndvi_one.py` (Tekirdağ loop) and the assistant's edits to `docs/DECISIONS.md` and `docs/PLAN.md`.
+- Before 11-29, the earlier assistant gave him code lines for `clean_tuik.py`, `match_districts.py` and `ndvi_one.py`, restructured `july_ndvi()`, and wrote all `docs/` files. He chose not to rewrite them. He must explain every line before the jury.
+- 12-02: a `groupby` line came from VS Code's AI Tab autocomplete. He didn't understand it, so it was removed. Turning Tab suggestions off is suggested (his choice, not answered yet).
 
 ## Open questions
-- **Teacher:**
-  - Exact wording of the "sent to another competition" rule. The teacher suggested GençBizzTech (team of 2+, registration closes Dec 14). Until this is clear, send nothing there.
-  - Participation form before the first farmer call.
-  - Teacher's report deadline: Dec 20 (for a Turnitin check).
-- **Mentor:**
-  - CLAUDE.md is kept **gitignored** by Yiğit's choice (it has personal info and the repo is public), not committed as the setup sheet says. Copy it by hand to his Windows PC.
-- **Decided 2026-11-29:**
-  - Not applying to RSI.
-  - Logo: the "Dot" set, for site and company only. Never in submitted files.
+- **Teacher:** the participation form (blocks fields and talks); the "sent to another competition" rule (GençBizzTech, closes Dec 14; send nothing until clear); whether a partial draft is OK on Dec 20; the teacher's ARBİS.
+- **Mentor:** the decision-day call; the time plan above.
+- Decided: no RSI; Dot logo only outside submissions; CLAUDE.md stays gitignored.
 
 ## Context
-- Works on Mac and a Windows PC: `git pull` first, push at the end.
-- FRC team member (build season starts in January).
-- He tires late in long sessions. Shrink the task rather than doing it for him.
+- Mac + Windows PC: pull first, push at the end.
+- FRC build season starts in January.
+- He gets angry when asked to do something before it is taught. Every task box carries the lesson (concept, a toy example with the same structure as his file, exact names, pitfalls).
 
-## Next task (as of 2026-12-02, 4 days to decision day)
-1. Tekirdağ old/new comparison with `merge` (10 min), then delete the old file.
-2. `table.csv`: NDVI + TÜİK yield, without Edirne, plus the first scatter plot. This is the core of the Dec 6 rule.
-3. Ask the teacher about the participation form today (the fields and talks depend on it).
-`docs/LOG.md` has had no entries since 11-26: he adds entries for today, but doesn't backdate the missing days.
+## Next task
+1. Today: 12-column lesson, then his explain-back in the log (the last decision-day item). Tell the mentor the status.
+2. Week 2 starts with lessons (train/test, leave-one-year-out, baselines, MAE) before any code.
+3. Pending from the practice: mentor question 3 ("who uses a district forecast?").
