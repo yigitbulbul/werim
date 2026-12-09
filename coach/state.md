@@ -8,12 +8,13 @@
   - **Small-district rule** in `DECISIONS.md` before any model: keep all 18. The smallest district-year is Kofçaz at 10,449 da, with no natural break. Kofçaz (forest share) gets a look after the model results. His first draft said "big jumps" (the opposite of the data) and "hasat miktarı" for area. He fixed both.
   - **Baseline 1, "same as last year"** (`baseline_last_year.py`, his own): MAE **36.14 kg/da** on 2018–2025 (144 predictions). Mean yield is ~209, so about 17%. The model must be compared on 2018–2025 too.
   - Taught: train/test, leave-one-year-out and why it isn't a random split, baselines, MAE, `shift`, `groupby`. His log explains these well. He fixed a wrong reason for the missing 2017.
-  - Committed and synced (a6bdb26, b3af9a9, bbfd1f5, 7c08e07).
+  - **Baseline 2, district mean** (`baseline_district_mean.py`, his own, leave-one-year-out loop, no leak): MAE **54.55** on 2018–2025 and 52.56 on all 9 years. Last year beats the district mean, so the bar is **36.14**. Possible causes are a trend or year-to-year persistence; not yet checked. Bugs he hit: the code was first written over the old file (restored with Discard), years were appended into the error list, and an `extends` typo. Log number typo 56.55 fixed.
+  - Committed and synced through 698fb20.
 - No work Dec 7–8.
 
 ## Remaining (honest)
 - **Model week, by Dec 13:**
-  1. Baseline 2, district mean, with a leave-one-year-out loop (teach the loop first).
+  1. ~~Baseline 2~~ done. Next: yearly mean yield check (trend?).
   2. Model 1, NDVI → yield line.
   3. Model 2, anomalies.
   4. One results file.
@@ -50,4 +51,5 @@
 - Turkish Mac keyboard: there is no `=` key, so use the command palette for zoom and similar actions.
 
 ## Next task
-Dec 10: lesson on the `for` loop over years and filtering train/test rows. Then `baseline_district_mean.py`: per held-out year, the district mean from training years only, MAE on 2018–2025 and on all 9 years.
+Yearly mean yield check (`groupby("year")`): is there a trend? Then a lesson on fitting a line (model 1) inside the same leave-one-year-out loop, compared on 2018–2025 against 36.14.
+- Field check: he wants to drop the farmers. I said it's on the never-cut list and proposed 8–10 fields (father's and the cooperative's). He will ask the mentor. Talks: one cooperative director (via family) plus 2 to find.
