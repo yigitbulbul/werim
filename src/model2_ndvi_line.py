@@ -1,0 +1,25 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_csv("data/table.csv")
+errors = []
+errors_2018 = []
+for year in df["year"].unique():
+    train = df[df["year"] != year]
+    test = df[df["year"] == year]
+    yield_means = train.groupby("code")["yield_kg_da"].mean()
+    ndvi_means = train.groupby("code")["ndvi_july"].mean()
+    ndvi_anomaly = train["ndvi_july"] - train["code"].map(ndvi_means)
+    yield_anomaly = train["yield_kg_da"] - train["code"].map(yield_means)
+    egim, kesisim = np.polyfit(ndvi_anomaly, yield_anomaly, 1 )
+    test_ndvi_anomaly = test["ndvi_july"] - test["code"].map(ndvi_means)
+    guess = test["code"].map(yield_means) + egim * test_ndvi_anomaly + kesisim
+    errors.extend((test["yield_kg_da"] - guess).abs())
+    if year != 2017:
+        errors_2018.extend((test["yield_kg_da"] - guess).abs())
+    print(year, len(train),len(test))
+    
+
+
+print(sum(errors) / len(errors))
+print(sum(errors_2018) / len(errors_2018))
