@@ -51,10 +51,10 @@
 - CLAUDE.md's "teacher" items (template, form, draft reading) split between the two accordingly.
 
 ## How he wants it
-- Teach before asking: concept, a toy example with the same structure as his file, exact names, pitfalls. Every task box carries the lesson.
+- Teach before asking: concept, a toy example with the same structure as his file, exact names, pitfalls. **Always repeat the numbers he needs (results, bars) in the message; he won't keep them in his head.** **After every toy example, a table: toy name → its counterpart in his data/code** (names only, never his line). Every task box carries the lesson.
 - **Commit messages: give keywords only; he writes the message.** Every commit step includes the public-repo secret check.
 - Turkish Mac keyboard: there is no `=` key, so use the command palette for zoom and similar actions.
 
 ## Next task
-Yearly mean yield check (`groupby("year")`): is there a trend? Then a lesson on fitting a line (model 1) inside the same leave-one-year-out loop, compared on 2018–2025 against 36.14.
+**12-13 (Sun, freeze day):** moved to Windows (venv at `venv/`). Yearly mean yield check done (aa0e5fe, logged): 2017–21 at 238–265, then 208 / 138 / 171 / 123. That explains why the district mean loses to last year. Model 1 and 2 don't exist yet, so the freeze can't happen today: new freeze date is the mentor's call. **Model 1 done 12-13** (`src/model1_ndvi_line.py`, his own after many tries): `np.polyfit` on `train` only inside the LOYO loop, no leak. MAE **34.16** (9 yrs) / **34.90** (2018–25) vs bar 36.14: beats last-year by ~1.2 kg/da, a thin margin with 9 years. Struggled: copied toy `np.array([...])` literally, once replaced `read_csv` with invented toy data (caught, removed), renamed `means` to `polyfit`. What finally clicked: Java analogy (`Math.max`) + `divmod` tuple unpacking + a fill-in template. Also: VS Code had opened a second clone in OneDrive (no venv); fixed by opening Documents\GitHub\werim. Copilot Chat visible in his VS Code: asked him to turn completions off. Open "what if": does July NDVI drop in 2022–25 too? Old note: then a lesson on fitting a line (model 1) inside the same leave-one-year-out loop, compared on 2018–2025 against 36.14.
 - Field check: he wants to drop the farmers. I said it's on the never-cut list and proposed 8–10 fields (father's and the cooperative's). He will ask the mentor. Talks: one cooperative director (via family) plus 2 to find.
