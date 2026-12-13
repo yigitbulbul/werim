@@ -1,6 +1,6 @@
 # Coach state
 
-**Updated:** 2026-12-09 (Wed) · Stage 2 (Model), day 3 · **Freeze Sun Dec 13** · Teacher meeting Fri Dec 11
+**Updated:** 2026-12-09 (Wed) · Stage 2 (Model), day 3 · **Freeze Sun Dec 13** · Mentor call Fri Dec 11 (no teacher meeting; participation-form date unknown)
 
 ## Status
 - Decision day (12-06): all three criteria met (18 × 9 table, plot, every column explained). Details are in git history.
@@ -30,7 +30,7 @@
   - Three numeric goals and the ana alan.
   - No `report/`.
   - 20 fields and 3 talks wait on the participation form (Friday).
-- **Time:** ~60–70 h left against ~60 h available. A full draft on Dec 20 is unrealistic. Ask the teacher whether a partial draft is acceptable.
+- **Time (12-09):** he says he can do 2–3 h on school days, not 1. Dec 10–20 then gives ~30–35 h. He wants a full draft on Dec 20 and I accepted that as the target. It works only if the model is frozen on time and the draft is rough (no polish). Fallback if behind: a partial draft and asking the teacher.
 
 ## Sunday self-score 12-06 (coach, per criterion)
 1:2 · 2:4 · 3:1 · 4:1 · 5:3 · 6:3 · 7:3 · 8:2 · 9:2 · 10:1 · 11:1 · 12:2. Yiğit scored by section, 3–4. Focus: #4 numeric goals, #11 baselines (started today). Next self-score Dec 13, per criterion.
@@ -44,6 +44,11 @@
 - **Before Friday:** a list of 5+ farmers (private notes, not the repo) and 3 institutions.
 - **Mentor:** told the decision-day status? Not confirmed.
 - **Official forms:** still the 2025 files (checked 12-06). GençBizzTech: not entering.
+
+## Roles (12-11)
+- **Mentor (study-abroad advisor):** runs the project itself: scope, science, decisions.
+- **School teacher:** TÜBİTAK administration only (form, ana alan, ARBİS, Turnitin, deadlines).
+- CLAUDE.md's "teacher" items (template, form, draft reading) split between the two accordingly.
 
 ## How he wants it
 - Teach before asking: concept, a toy example with the same structure as his file, exact names, pitfalls. Every task box carries the lesson.
