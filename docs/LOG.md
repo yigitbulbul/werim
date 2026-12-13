@@ -1,5 +1,10 @@
 # Günlük ilerleme
 
+## 2026-12-13
+- `model1_ndvi_line.py` oluşturuldu, yani model 1 yapıldı. Model 1 yılın uydu görüntülerini kenara koyuyor ve kalan 8 yılın uydu görüntüleriyle eğitip onu test ediyor.
+- Model geçmeye çalıştığımız "Geçen Yılla Aynı" baselineını küçük bir farkla geçti, baseline 2018-2025 için 36,14 kg/da çıkmıştı, modelin sonucu ise 34,90 çıktı. Bu en basit model, yani en basit yöntemle geçilmesi en zor olan baselineı geçebiliyoruz. Fakat fark sadece 1,24 kg/da, yani geçti ama kesin de değil.
+- Öğrenilen: `NumPy` sayılarla hızlı hesap yapan bir kütüphane, `np.polyfit(x, y, 1)` noktalara en uygun düz doğruyu bulur.
+
 ## 2026-12-09
 - Bugün küçük ilçe kuralına karar verdik ve az hasat alanına sahip ilçeleri de tutmaya karar verdik. Çünkü az hasat alanına sahip ilçelerdeki alan sonucu bozabilecek kadar küçük değil. Ayrıca aralarında büyük bir sıçrama da olmaması bir sınır belirleyip onun altındakini almamayı zor hale getiriyor. Örneğin Kofçaz 10000 dekar hasat edilen alana sahip fakat bu bile birkaç yüz tarla ediyor. Bu kararı modelle test yapılmadan önce verdik.
 - İlk baselineımız olan "Geçen Yılla Aynı" baselineındaki ortalama hata 36,14 kg/da çıktı. Ortalama verim yaklaşık 209, yani yaklaşık %17. İkinci baseline olan "İlçe Ortalaması" baselineındaki ortalama hata 54,55 kg/da çıktı (2018-2025), 9 yılın hepsinde 52,56. Geçen yılla aynı baseline tahmini daha iyi çıktı, iki olası nedeni eğilim ya da komşu yılların benzerliği, daha kontrol edilmedi.
