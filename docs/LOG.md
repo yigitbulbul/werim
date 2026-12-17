@@ -3,6 +3,7 @@
 ## 2026-12-17
 - Model 2 script tahminleri `results/` klasörüne kaydedildi. Model 2'nin hatası değişmedi, yıl yıl modelin en çok hata yaptığı yıllar 2023'te yüksek tahmin etti (53,7 kg/da) ve 2020'de düşük tahmin etti (50,4 kg/da). En iyi tahminler 2021 (16,4 kg/da) ve 2017 (20,8 kg/da).
 - 2020'deki düşük tahminde NDVI değerinin düşük fakat verimin yüksek olduğunu görüyoruz, tahmin olarak bu bitkilerin o yıl erken geliştiğini ve uydunun tam olgunlaşma sürecindeki yeşili algılayamamış olabileceğini söyleyebiliriz. 2023'te ise NDVI yüksek ama verim düşük, örneğin NDVI değeri 2024'ten yüksek ama verimi 2024'ten düşük. Bunun sebebi ağustosta sıcaklığa veya kuraklığa maruz kalmış olabilir.
+- Model 1 script tahminleri de kaydedildi, model 1 de en çok 2020 ve 2023'te yanıldı. Yani sorun o yıllardaki temmuz yeşilliğinde, modellerde değil.
 
 ## 2026-12-13
 - `model1_ndvi_line.py` oluşturuldu, yani model 1 yapıldı. Model 1 yılın uydu görüntülerini kenara koyuyor ve kalan 8 yılın uydu görüntüleriyle eğitip onu test ediyor.
