@@ -20,7 +20,3 @@ Her kaynak için: ne, nereden (link), ne zaman indirildi, lisans.
   - Model Ukrayna 2022 saha verisiyle eğitildi. Ukrayna 2018–2020, Macaristan, Fransa, Rusya ve ABD 2018'de yüksek doğrulukla test edildi.
   - Makale: Qadir, A. vd., "A generalized model for mapping sunflower areas using Sentinel-1 SAR data", Remote Sensing of Environment (haberde açık erişim deniyor). Künye (yıl, cilt, DOI) makaleden doğrulanacak.
 
-## Tasarım ilhamı
-- https://onesoil.ai/en
-- https://www.tema.org.tr/
-- https://www.doktar.com/tr/
