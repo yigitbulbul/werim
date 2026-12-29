@@ -1,5 +1,10 @@
 # Günlük ilerleme
 
+## 2026-12-29
+- Son logdan beri koddaki çalışmaların büyük bölümü ve rapor bitti.
+- Bugün modelleri bütün senelerle eğitmek yerine sadece önceki senelerle eğittiğim yeni kodlar yazdım. Çünkü modellerin ilerideki seneleri de görüp onların verilerinden yararlanması gerçekçi değil, gerçek hayatta ileriki seneleri göremez. Aynı zamanda yıl aralığını bu test için 2019-2025 yaptık, çünkü 2018'i de alsaydık iki çıtanın birbirinden farkı olmazdı, ayrıca Model 2'de ilçenin kendi ortalamasından farkı 0 olurdu.
+- Yeni sonuçlarda Model 2 35,69 ortalama hata ile tahmin yaparken, önceki yılla aynı çıtası 38,21 ortalama hata yaptı. Modelin en kötü sonuç aldığı yıl hala 2023.
+
 ## 2026-12-17
 - Model 2 script tahminleri `results/` klasörüne kaydedildi. Model 2'nin hatası değişmedi, yıl yıl modelin en çok hata yaptığı yıllar 2023'te yüksek tahmin etti (53,7 kg/da) ve 2020'de düşük tahmin etti (50,4 kg/da). En iyi tahminler 2021 (16,4 kg/da) ve 2017 (20,8 kg/da).
 - 2020'deki düşük tahminde NDVI değerinin düşük fakat verimin yüksek olduğunu görüyoruz, tahmin olarak bu bitkilerin o yıl erken geliştiğini ve uydunun tam olgunlaşma sürecindeki yeşili algılayamamış olabileceğini söyleyebiliriz. 2023'te ise NDVI yüksek ama verim düşük, örneğin NDVI değeri 2024'ten yüksek ama verimi 2024'ten düşük. Bunun sebebi ağustosta sıcaklığa veya kuraklığa maruz kalmış olabilir.
